@@ -46,6 +46,9 @@ export class Character extends Specable {
   public set characterId(value) {
     this.external_id = value;
   }
+  public get characterName() {
+    return this.participant__name || this.name || this.displayName;
+  }
 
   // title aka tagline
   private title: string = "";
@@ -195,10 +198,8 @@ export class Character extends Specable {
 
   // participant__name / aka display name
   // name
-  @hiddenProperty
-  private participant__name?: string = undefined;
-  @hiddenProperty
-  private name?: string = undefined;
+  public participant__name?: string = undefined;
+  public name?: string = undefined;
   @hiddenProperty
   private participant__user__username?: string = undefined;
   @hiddenProperty
@@ -438,8 +439,25 @@ export class Character extends Specable {
     if (!request.ok) throw new Error(String(response));
     if (!response.success) throw new Error("Could set voice override");
   }
-  async getVoiceOverride(): Promise<string | undefined> {
-    return undefined; // fetchSettings removed
+  async getVoiceOverride(): Promise<{
+    character_external_id: string;
+    replay_voice_id: string;
+    voiceId: string;
+  } | undefined> {
+    const request = await this.client.requester.request(`https://plus.character.ai/chat/character/${this.characterId}/voice_override/`, {
+      method: "GET",
+      includeAuthorization: true,
+    });
+
+    const response = await Parser.parseJSON(request);
+    if (!request.ok) throw new Error(String(response));
+    if (!response.success) throw new Error("Could not get voice override");
+
+    return {
+      character_external_id: response.character_external_id,
+      replay_voice_id: response.replay_voice_id,
+      voiceId: response.voice_id,
+    }
   }
 
   // https://neo.character.ai/recommendation/v1/character/id

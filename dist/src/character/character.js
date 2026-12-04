@@ -31,6 +31,9 @@ export class Character extends Specable {
     set characterId(value) {
         this.external_id = value;
     }
+    get characterName() {
+        return this.participant__name || this.name || this.displayName;
+    }
     // title aka tagline
     title = "";
     get tagline() {
@@ -321,7 +324,20 @@ export class Character extends Specable {
             throw new Error("Could set voice override");
     }
     async getVoiceOverride() {
-        return undefined; // fetchSettings removed
+        const request = await this.client.requester.request(`https://plus.character.ai/chat/character/${this.characterId}/voice_override/`, {
+            method: "GET",
+            includeAuthorization: true,
+        });
+        const response = await Parser.parseJSON(request);
+        if (!request.ok)
+            throw new Error(String(response));
+        if (!response.success)
+            throw new Error("Could not get voice override");
+        return {
+            character_external_id: response.character_external_id,
+            replay_voice_id: response.replay_voice_id,
+            voiceId: response.voice_id,
+        };
     }
     // https://neo.character.ai/recommendation/v1/character/id
     async getSimilarCharacters() {
@@ -460,12 +476,6 @@ __decorate([
 __decorate([
     getterProperty
 ], Character.prototype, "defaultVoiceId", null);
-__decorate([
-    hiddenProperty
-], Character.prototype, "participant__name", void 0);
-__decorate([
-    hiddenProperty
-], Character.prototype, "name", void 0);
 __decorate([
     hiddenProperty
 ], Character.prototype, "participant__user__username", void 0);

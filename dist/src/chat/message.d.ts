@@ -11,6 +11,7 @@ export declare class CAIMessage extends Specable {
         chatId: any;
         turnId: any;
     };
+    fetchData(): Promise<import("../index.js").Character>;
     get turnId(): string;
     get chatId(): any;
     get text(): string;

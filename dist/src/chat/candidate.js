@@ -126,6 +126,8 @@ export class Candidate extends Specable {
     // https://neo.character.ai/multimodal/api/v1/memo/replay
     async internalGetTTSUrl(voiceId, voiceQuery) {
         this.client.checkAndThrow(CheckAndThrow.RequiresAuthentication);
+        const name = await this.message.fetchData();
+        let vquery = voiceQuery || name.displayName || name.participant__name || name.name || "";
         const request = await this.client.requester.request("https://neo.character.ai/multimodal/api/v1/memo/replay", {
             method: "POST",
             includeAuthorization: true,
@@ -134,11 +136,13 @@ export class Candidate extends Specable {
                 roomId: this.message.chatId,
                 turnId: this.message.turnId,
                 voiceId,
-                voiceQuery,
+                // not sure if this can overlay
+                voiceQuery: vquery
             }),
             contentType: "application/json",
         });
         const response = await Parser.parseJSON(request);
+        console.log(JSON.stringify(response, null, 2));
         if (!request.ok)
             throw new Error(response);
         return response.replayUrl;

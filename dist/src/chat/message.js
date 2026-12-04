@@ -22,6 +22,10 @@ export class CAIMessage extends Specable {
             turnId: this.turn_key.turn_id,
         };
     }
+    async fetchData() {
+        const data = this.getCharacter();
+        return data;
+    }
     get turnId() {
         return this.turnKey.turnId;
     }

@@ -18,6 +18,7 @@ export declare class Character extends Specable {
     set externalId(value: string);
     get characterId(): string;
     set characterId(value: string);
+    get characterName(): string | undefined;
     private title;
     get tagline(): string;
     set tagline(value: string);
@@ -59,8 +60,8 @@ export declare class Character extends Specable {
     private default_voice_id;
     get defaultVoiceId(): string;
     set defaultVoiceId(value: string);
-    private participant__name?;
-    private name?;
+    participant__name?: string;
+    name?: string;
     private participant__user__username?;
     private character_name?;
     get displayName(): string | undefined;
@@ -96,7 +97,11 @@ export declare class Character extends Specable {
     setVote(): Promise<void>;
     hide(): Promise<void>;
     setVoiceOverride(voiceOrId: string): Promise<void>;
-    getVoiceOverride(): Promise<string | undefined>;
+    getVoiceOverride(): Promise<{
+        character_external_id: string;
+        replay_voice_id: string;
+        voiceId: string;
+    } | undefined>;
     getSimilarCharacters(): Promise<undefined>;
     report(reason: string, additionalDetails?: string): Promise<string>;
     private internalEdit;

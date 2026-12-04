@@ -5,6 +5,7 @@ import { CAIWebsocket, CAIWebsocketConnectionType, } from "./websocket.js";
 import DMConversation from "./chat/dmConversation.js";
 import { Character } from "./character/character.js";
 import { v4 as uuidv4 } from "uuid";
+import { LRUCache } from "lru-cache/raw";
 const fallbackEdgeRollout = "60";
 export var CheckAndThrow;
 (function (CheckAndThrow) {
@@ -21,6 +22,10 @@ export class CharacterAI {
     requester;
     automaticallyReconnectWebsockets = true;
     conversations = new Map();
+    fetchedCharacters = new LRUCache({
+        max: 100, // Limit to prevent unbounded growth
+        ttl: 1000 * 60 * 60, // 1 hour TTL for cache entries
+    });
     maxConversationsCache = 50; // Limit to prevent unbounded growth
     markChatAsActive(conversation) {
         this.conversations.set(conversation.chatId, conversation);
@@ -133,8 +138,11 @@ export class CharacterAI {
         this.dmChatWebsocket?.close();
         this.groupChatWebsocket?.close();
     }
-    async fetchCharacter(characterId) {
-        this.checkAndThrow(CheckAndThrow.RequiresAuthentication);
+    async fetchCharacter(characterId, ignoreCache = false) {
+        void this.checkAndThrow(CheckAndThrow.RequiresAuthentication);
+        const character = this.fetchedCharacters.get(characterId);
+        if (character && !ignoreCache)
+            return character;
         const request = await this.requester.request("https://neo.character.ai/character/v1/get_character_info", {
             method: "POST",
             body: Parser.stringify({ external_id: characterId, lang: "en" }),
@@ -144,10 +152,12 @@ export class CharacterAI {
         const response = await Parser.parseJSON(request);
         if (!request.ok)
             throw new Error("Failed to fetch character");
-        return new Character(this, response.character);
+        const newCharacter = new Character(this, response.character);
+        this.fetchedCharacters.set(characterId, newCharacter);
+        return newCharacter;
     }
     async fetchCharacterByChatId(chat_id) {
-        this.checkAndThrow(CheckAndThrow.RequiresAuthentication);
+        void this.checkAndThrow(CheckAndThrow.RequiresAuthentication);
         const request = await this.requester.request(`https://neo.character.ai/chat/${chat_id}/?load_metadata=true`, {
             method: "GET",
             includeAuthorization: true,
@@ -158,7 +168,7 @@ export class CharacterAI {
         return response;
     }
     async fetchLatestDMConversationWith(characterId) {
-        this.checkAndThrow(CheckAndThrow.RequiresAuthentication);
+        void this.checkAndThrow(CheckAndThrow.RequiresAuthentication);
         const request = await this.requester.request(`https://neo.character.ai/chats/recent/${characterId}`, {
             method: "GET",
             includeAuthorization: true,
@@ -248,7 +258,7 @@ export class CharacterAI {
         await this.openWebsockets();
     }
     unauthenticate() {
-        this.checkAndThrow(CheckAndThrow.RequiresAuthentication);
+        void this.checkAndThrow(CheckAndThrow.RequiresAuthentication);
         this.closeWebsockets();
         this.conversations.clear();
         this.token = "";

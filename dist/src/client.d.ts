@@ -16,6 +16,7 @@ export declare class CharacterAI {
     requester: Requester;
     automaticallyReconnectWebsockets: boolean;
     private conversations;
+    private fetchedCharacters;
     private maxConversationsCache;
     markChatAsActive(conversation: Conversation): void;
     private resurrectActiveConversations;
@@ -27,7 +28,7 @@ export declare class CharacterAI {
     sendGroupChatWebsocketCommandAsync(options: ICAIWebsocketCommand, conversation?: Conversation): Promise<unknown>;
     private openWebsockets;
     private closeWebsockets;
-    fetchCharacter(characterId: string): Promise<Character>;
+    fetchCharacter(characterId: string, ignoreCache?: boolean): Promise<Character>;
     private fetchCharacterByChatId;
     fetchLatestDMConversationWith(characterId: string): Promise<DMConversation>;
     searchCharacters(query: string): Promise<any>;

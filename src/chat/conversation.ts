@@ -98,7 +98,7 @@ export class Conversation extends Specable {
 
   // features
   async getCharacter() {
-    return await this.client.fetchCharacter(this.character_id);
+    return await this.client.fetchCharacter(this.character_id, false);
   }
   // currently not available use creatorId instead
   async getCreator() {

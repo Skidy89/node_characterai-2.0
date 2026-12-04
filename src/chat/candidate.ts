@@ -63,6 +63,7 @@ export class Candidate extends Specable {
   public set content(value) {
     this.raw_content = value;
   }
+  
 
   // is_final
   @hiddenProperty
@@ -156,7 +157,8 @@ export class Candidate extends Specable {
     voiceQuery?: string,
   ): Promise<string> {
     this.client.checkAndThrow(CheckAndThrow.RequiresAuthentication);
-
+    const name = await this.message.fetchData();
+    let vquery = voiceQuery || name.displayName || name.participant__name || name.name || "";
     const request = await this.client.requester.request(
       "https://neo.character.ai/multimodal/api/v1/memo/replay",
       {
@@ -167,12 +169,14 @@ export class Candidate extends Specable {
           roomId: this.message.chatId,
           turnId: this.message.turnId,
           voiceId,
-          voiceQuery,
+          // not sure if this can overlay
+          voiceQuery: vquery
         }),
         contentType: "application/json",
       },
     );
     const response = await Parser.parseJSON(request);
+    console.log(JSON.stringify(response, null, 2));
     if (!request.ok) throw new Error(response);
 
     return response.replayUrl;

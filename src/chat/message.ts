@@ -23,6 +23,12 @@ export class CAIMessage extends Specable {
       turnId: this.turn_key.turn_id,
     };
   }
+  public async fetchData() {
+    const data = this.getCharacter();
+    return data;
+  }
+  
+  
 
   @getterProperty
   public get turnId(): string {
@@ -164,6 +170,7 @@ export class CAIMessage extends Specable {
   public get content() {
     return this.primaryCandidate?.content ?? "";
   }
+
   public get wasFlagged() {
     return this.primaryCandidate?.wasFlagged ?? false;
   }
