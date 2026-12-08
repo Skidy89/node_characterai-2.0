@@ -130,7 +130,7 @@ but its still a relaible option since most *likely* we dont have any other way t
 6. Search for "web-next-auth=" and copy the string.
 
 it should look like this!
-![p]("https://raw.githubusercontent.com/Skidy89/node_characterai-2.0/refs/heads/main/screenshots/cap1.jpg")
+![p](https://raw.githubusercontent.com/Skidy89/node_characterai-2.0/refs/heads/main/screenshots/cap1.jpg)
 
 after that you are all set!
 
