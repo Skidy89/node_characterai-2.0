@@ -116,6 +116,23 @@ To get it, you can open your browser, go to the [Character.AI website](https://c
 > [!TIP]
 > Sometimes the `HTTP_AUTHORIZATION` key doesn't show up directly. You will need to be in a conversation with a chatbot first. Try refreshing the page until you see it.
 
+### Getting your web next token
+
+getting your web next token is a big mess compared to find your *token*
+but its still a relaible option since most *likely* we dont have any other way to get it.
+
+1. Open the Character.AI website in your browser on the front page.
+2. Use inspect tools, and go to **network**.
+3. Search **any character** and click enter with the **network** tab open.
+4. After the page loads, filter with "search.json".
+5. look into the **request headers** for the **Cookie** header.
+6. Search for "web-next-auth=" and copy the string.
+
+it should look like this!
+![p]("screenshots/cap1.jpg")
+
+after that you are all set!
+
 ### Authenticating
 
 Authentication refers to logging in to an account to use the client. Back in beta, Character.AI had a guest login feature, which was deprecated in favor of using accounts. <kbd>F</kbd>.
