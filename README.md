@@ -19,6 +19,7 @@ Unofficial TypeScript Node.js client for [Character AI API](https://character.ai
 * 💡 [Features](#features)
 * 🔨 [Installation](#installation)
 * 🔑 [Using an Access Token](#using-an-access-token)
+* 🔑 [Getting a web next Token](#getting-your-web-next-token)
 * 🆔 [Finding your character's ID](#finding-your-characters-id)
 * 🆔 [Finding your conversation's ID](#finding-your-conversations-id)
 * 🗣️ [Talking to characters](#talking-to-characters)
@@ -116,7 +117,7 @@ To get it, you can open your browser, go to the [Character.AI website](https://c
 > [!TIP]
 > Sometimes the `HTTP_AUTHORIZATION` key doesn't show up directly. You will need to be in a conversation with a chatbot first. Try refreshing the page until you see it.
 
-### Getting your web next token
+## Getting your web next token
 
 getting your web next token is a big mess compared to find your *token*
 but its still a relaible option since most *likely* we dont have any other way to get it.
@@ -129,7 +130,7 @@ but its still a relaible option since most *likely* we dont have any other way t
 6. Search for "web-next-auth=" and copy the string.
 
 it should look like this!
-![p]("screenshots/cap1.jpg")
+![p]("https://raw.githubusercontent.com/Skidy89/node_characterai-2.0/refs/heads/main/screenshots/cap1.jpg")
 
 after that you are all set!
 
